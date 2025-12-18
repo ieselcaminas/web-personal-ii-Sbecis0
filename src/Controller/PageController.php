@@ -2,9 +2,13 @@
 
 namespace App\Controller;
 
+use App\Entity\Contact;
+use App\Form\ContactFormType;
+use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\HttpFoundation\Request;
 
 final class PageController extends AbstractController
 {
@@ -16,11 +20,24 @@ final class PageController extends AbstractController
         ]);
     }
     #[Route('/contact', name: 'contact')]
-    public function contact(): Response
+    public function contact(ManagerRegistry $doctrine, Request $request): Response
     {
-        return $this->render('page/contact.html.twig', [
-            'controller_name' => 'PageController',
-        ]);
+        $contact = new Contact();
+        $form = $this->createForm(ContactFormType::class, $contact);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $contact = $form->getData();
+            $entityManager = $doctrine->getManager();
+            $entityManager->persist($contact);
+            $entityManager->flush(); 
+            return $this->redirectToRoute('index', []);
+        }
+
+
+        return $this->render('page/contact.html.twig', array(
+        
+            'form' => $form->createView(),
+        ));
     }
     #[Route('/about', name: 'about')]
     public function about(): Response

@@ -112,7 +112,22 @@
                             </div>
                         </div>
                         <a href="{{path ('contact')}}" class="nav-item nav-link">Contact</a>
+                        <a href="{{ path('about') }}" 
+                            class="nav-item nav-link {{ app.request.get('_route') == 'about' ? 'active' : '' }}">
+                            About
+                        </a>
+                    {% if app.user %}
+                        <li><a href="{{path ('app_logout') }}"><i class="fa fa-sign-out sr-icons"></i> {{ app.user.email }} - Logout</a></li>
+                    {% else %}
+                        <li class="nav-item nav-link {{ (app.request.attributes.get('_route') == 'app_login')  ? 'active': '' }}">
+                        <a href="{{path ('app_login') }}">Login</a></li>	
+                        
+                        <li class="nav-item nav-link {{ (app.request.attributes.get('_route') == 'app_register')  ? 'active': '' }} ">
+                        <a href="{{path ('app_register') }}">Register</a></li>
+                    {% endif %}
+
                     </div>
+
                 </div>
             </nav>
         </div>
