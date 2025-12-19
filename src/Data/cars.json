@@ -1,0 +1,20 @@
+[
+  {
+    "brand": "Audi",
+    "model": "A4",
+    "year": 2022,
+    "transmission": "Manual",
+    "mileage": 5,
+    "price": 120.0,
+    "image": "audi-a4.png"
+  },
+  {
+    "brand": "Tesla",
+    "model": "Model 3",
+    "year": 2023,
+    "transmission": "Auto",
+    "mileage": 0,
+    "price": 200.0,
+    "image": "tesla-3.png"
+  }
+]

@@ -53,13 +53,7 @@ final class PageController extends AbstractController
             'controller_name' => 'PageController',
         ]);
     }
-    #[Route('/car', name: 'car')]
-    public function car(): Response
-    {
-        return $this->render('page/car.html.twig', [
-            'controller_name' => 'PageController',
-        ]);
-    }
+
     #[Route('/service', name: 'service')]
     public function service(): Response
     {
@@ -88,6 +82,7 @@ final class PageController extends AbstractController
             'controller_name' => 'PageController',
         ]);
     }
+
     
     
 }
